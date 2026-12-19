@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "working_title": "[Method]: [mechanism] for [task]",
+  "language": "en",
+  "target": "[venue/journal or generic CV short paper]",
+  "material_status": "DRAFT_WITH_GAPS",
+  "story": {
+    "reader_problem": "[Who needs what capability, under which condition?]",
+    "gap": "[Which assumption of the closest approach fails here? Cite or measure it.]",
+    "insight": "[What observation or design principle follows?]",
+    "intervention": "[What did you build, measure, or release?]",
+    "main_claim": "[One falsifiable sentence with scope.]",
+    "evidence": [
+      "[Table/Figure/experiment anchor]"
+    ],
+    "scope": "[Where the claim was tested and where it stops.]",
+    "non_claims": [
+      "[What this paper does not show]"
+    ]
+  },
+  "contributions": [
+    {
+      "id": "C1",
+      "claim": "[Contribution that supports the main claim]",
+      "evidence": [
+        "[Table/Figure anchor]"
+      ],
+      "section": "method",
+      "status": "supported"
+    }
+  ],
+  "sections": [
+    {
+      "id": "abstract",
+      "title": "Abstract",
+      "job": "[Move from gap to intervention, evidence and scope]",
+      "word_budget": 200,
+      "paragraph_jobs": [
+        "problem",
+        "intervention",
+        "evidence",
+        "scope"
+      ],
+      "evidence": [
+        "[Table/Figure anchor]"
+      ],
+      "entry_question": "What is the paper about and why should I read it?",
+      "exit_answer": "A bounded main claim and its key evidence.",
+      "handoff_to_next": "How does the method work and where is the closest prior work?"
+    },
+    {
+      "id": "introduction",
+      "title": "1 Introduction",
+      "job": "[Establish the problem, gap, insight and contributions]",
+      "word_budget": 700,
+      "paragraph_jobs": [
+        "problem",
+        "gap",
+        "insight",
+        "contributions"
+      ],
+      "evidence": [
+        "[Citation and experiment anchors]"
+      ],
+      "entry_question": "Why is this problem worth solving?",
+      "exit_answer": "A concrete gap, insight, contribution set and evidence map.",
+      "handoff_to_next": "What is the exact difference from prior work?"
+    },
+    {
+      "id": "related_work",
+      "title": "2 Related Work",
+      "job": "[Position against the closest lines of work]",
+      "word_budget": 450,
+      "paragraph_jobs": [
+        "closest line and difference",
+        "second line and difference"
+      ],
+      "evidence": [
+        "[Verified citations]"
+      ],
+      "entry_question": "Why is this not already solved by others?",
+      "exit_answer": "A contrast with the closest lines of work.",
+      "handoff_to_next": "Which constraints must the method satisfy?"
+    },
+    {
+      "id": "method",
+      "title": "3 Method",
+      "job": "[Turn the insight into a precise method]",
+      "word_budget": 900,
+      "paragraph_jobs": [
+        "formulation",
+        "overview",
+        "mechanism",
+        "implementation"
+      ],
+      "evidence": [
+        "[Code/config and Figure 1]"
+      ],
+      "entry_question": "How does it work and why should it work?",
+      "exit_answer": "A precise mechanism that responds to the gap.",
+      "handoff_to_next": "Which experiment distinguishes the claim from alternatives?"
+    },
+    {
+      "id": "experiments",
+      "title": "4 Experiments",
+      "job": "[Test the claims and the proposed mechanism]",
+      "word_budget": 900,
+      "paragraph_jobs": [
+        "setup",
+        "main comparison",
+        "ablation",
+        "boundary"
+      ],
+      "evidence": [
+        "[Main table and ablation table]"
+      ],
+      "entry_question": "Do the results support the claims?",
+      "exit_answer": "Observations under fair controls and their boundaries.",
+      "handoff_to_next": "What do these results mean, and where do they stop?"
+    },
+    {
+      "id": "discussion_limitations",
+      "title": "5 Discussion and Limitations",
+      "job": "[Interpret and bound the results]",
+      "word_budget": 250,
+      "paragraph_jobs": [
+        "interpretation",
+        "limitations",
+        "threats to validity"
+      ],
+      "evidence": [
+        "[Results and failed cases]"
+      ],
+      "entry_question": "How far can the conclusion go?",
+      "exit_answer": "A conditional interpretation and the main limitations.",
+      "handoff_to_next": "What can the reader take away?"
+    },
+    {
+      "id": "conclusion",
+      "title": "6 Conclusion",
+      "job": "[State the supported takeaway]",
+      "word_budget": 180,
+      "paragraph_jobs": [
+        "claim restatement",
+        "scope",
+        "next question"
+      ],
+      "evidence": [
+        "[Main claim]"
+      ],
+      "entry_question": "What should I remember?",
+      "exit_answer": "A bounded takeaway grounded in the evidence.",
+      "handoff_to_next": "No next section; state the next concrete question if useful."
+    }
+  ],
+  "gaps": [
+    "[EVIDENCE NEEDED / CITATION NEEDED / VERIFY]"
+  ]
+}

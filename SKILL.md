@@ -1,7 +1,7 @@
 ---
 name: cv-research-voice
-description: 计算机视觉论文的中英双语写作、翻译、投稿前改稿，以及架构图、结果图、图注和图文一致性检查。适用于 CVPR、ICCV、ECCV、TPAMI、IJCV、TIP、ICDAR、ICPR、DAS、ICFHR、Pattern Recognition、WACV、AAAI、IJCAI、TCSVT、CVIU 等英文会议期刊和《中国图象图形学报》等中文期刊。产出有证据、有作者判断、术语前后一致的中英文稿件与图表；不用于编造实验、引用或贡献，也不用于小说、公文或营销文案。
-version: 1.0.0
+description: 计算机视觉论文的中英双语写作与全篇组稿，能从研究课题、真实数据集、代码和实验结果装配完整中文或英文小论文；也做全篇故事设计、章节组织、翻译、投稿前改稿，以及架构图、结果图、图注和图文一致性检查。适用于 CVPR、ICCV、ECCV、TPAMI、IJCV、TIP、ICDAR、ICPR、DAS、ICFHR、Pattern Recognition、WACV、AAAI、IJCAI、TCSVT、CVIU 等英文会议期刊和《中国图象图形学报》等中文期刊。产出有证据、有作者判断、主线与术语前后一致的中英文稿件与图表；不用于编造实验、引用或贡献，也不用于小说、公文或营销文案。
+version: 1.1.0
 license: MIT
 metadata:
   tags: [computer-vision, academic-writing, bilingual, terminology, figures]
@@ -14,8 +14,11 @@ metadata:
 
 这份 skill 把三种方法合成一条工作流：`human-writing` 的“材料先于修辞、段落要往前走”，`nuwa-skill` 的“从一手材料提炼可执行招式、写清误读与边界、用独立题目验证”，以及 `SciForge` 的“声明式图表 spec、可复现输出、色盲友好与证据核对”。通用中文活人感写作的禁标点、禁比喻、论坛腔规则**不搬进学术写作**；论文需要精确、稳定、可检索的术语和通常的学术衔接。
 
+从版本 1.1 起，它也有**全篇论文模式**：先审真实材料，再从证据中选一条主故事，组织贡献、章节和段落，最终把课题、数据、代码和结果装配成一篇有主线的完整中英文小论文。叙事不是润色和营销；它是让每个章节都成为下一步的必要前提。
+
 ## 何时用
 
+- 从研究课题、真实数据集、代码和实验结果出发，规划并写出完整的中文或英文小论文。
 - 新写或重写 CV 论文的标题、摘要、引言、相关工作、方法、实验、讨论、结论。
 - 英文润色，中译英、英译中，中文期刊稿与英文稿互校，尤其是摘要和图注。
 - 检查全文术语、缩写、符号、数字、图表引用和中英文说法是否一致。
@@ -23,6 +26,8 @@ metadata:
 - 按目标会议或期刊做投稿前自检，判断稿件还缺什么证据。
 
 不用于：无材料时补造实验、引用、审稿意见或贡献；把 AI 文本伪装成人工文本以规避检测；与论文写作无关的通用文案。可负责“把已有工作写清楚”，不负责“把没做的工作写出来”。
+
+先选入口：**全篇论文模式**用于“给你课题、数据、代码和结果，写出一整篇”；读 `references/paper-assembly.md` 和 `references/paper-story.md`，按下面的全篇流程交付。**局部模式**用于已有摘要/章节/图表的改写、翻译、润色或检查，按下方“单节与改稿工作流”走。
 
 ## 八条硬边界
 
@@ -34,6 +39,22 @@ metadata:
 6. **图表是证据。** 架构图不能画出方法里没有的模块；结果图必须来自真实数据；每张图先有一句可检验的图旨，再选图型；图注脱离正文也能读懂。
 7. **目标要求以最新官方指南为准。** 页数、模板、摘要格式、匿名规则、生成式 AI 披露、补充材料政策和引用格式都可能变化。不要凭记忆或旧模板断言；不确定就查当前 CFP / author guidelines，或在成稿中标注待核。
 8. **改文风和诚实是两件事。** 目标是让论证更清楚、判断更负责，不是躲检测。不要为了“像人”编经历、加错别字、加口语、假装不确定，或把正确的学术表达换成生硬短句。
+
+## 全篇论文模式：从材料到小论文
+
+当目标是一整篇小论文时，不要把“给提纲和标题”当成成稿。先读 `references/paper-assembly.md` 与 `references/paper-story.md`，按顺序过关；材料足够就把每个章节写成完整段落，材料不足就写能支持的部分并明确标缺口。
+
+1. **材料盘点**：读仓库 README、配置、数据说明、代码入口、结果表与评测脚本，区分“已给、可推导、缺失、冲突”。代码是方法事实的来源之一；如果代码、结果与用户叙述冲突，记录并核实，不静默挑更有利的一版。
+2. **证据审计**：从真实结果写观察账本。每条有对照、数据集、指标、协议和不确定性。没有统计检验不写 significant/显著；不挑最好 seed；把主张标成 supported / conditional / planned / unsupported。确定 `READY_FOR_DRAFT`、`DRAFT_WITH_GAPS` 或 `NOT_READY`。
+3. **选主故事**：按 `paper-story.md` 从证据生成最多 3 个候选，选有直接证据、可证伪、有边界的那个；填 `assets/paper-story-spine.md`。主故事不能是模块清单，也不能为了“有意思”改动事实。
+4. **写全篇蓝图**：从 `assets/paper-blueprint.example.json` 复制 `blueprint.json`，填清每节的 job、段落工作、字数预算和证据锚点，以及每条贡献的章节与证据。运行 `python3 scripts/check_paper_blueprint.py paper/_work/blueprint.json`。
+5. **按证据优先的顺序起草全文**：方法与实验 → 根据真实结果复核主张 → 摘要与引言 → 相关工作 → 讨论/局限与结论 → 标题与关键词。起草顺序不等于阅读顺序。每一段仍按下方工作流的证据、术语、语气、图表规则写，不能降级成要点。
+6. **图表与引用**：从真实结果生成表/图，遵守 `references/figures.md`；文献只用用户提供或可核验来源，否则 `[CITATION NEEDED: ...]`。作者、单位、基金、致谢不能编，用 `[AUTHOR INFO NEEDED: ...]` 等标记。
+7. **装配与反向大纲**：把所有章节写进 `paper.md`（或目标模板）。逐段写“这一段做什么 / 证据是什么”，删去没有新作用的段落；检查“引言缺口 ↔ 方法回应 ↔ 实验检验 ↔ 结论边界”是否闭环，标题、摘要末句、贡献第一条、结论首句是否同范围、同强度。再跑相关检查并按 `quality-gate.md` 收尾。
+
+**默认完整短论文**（无 venue 限制时）：标题、摘要、关键词、1 引言、2 相关工作、3 方法、4 实验、5 讨论与局限、6 结论、参考文献。正文预算约 2,500–4,000 个英文单词或 4,000–6,000 个汉字；目标会议/期刊有模板、篇幅和摘要格式时按目标。相关工作和讨论可按 venue 合并，但必须保留对最近路线的定位、真实限制和论证闭环。默认交付 Markdown 完整稿和简短缺口说明；用户要 LaTeX 或指定模板时再产出相应格式。
+
+**完成度必须说清**：`READY_FOR_DRAFT` 可给完整草稿，仍需最终作者核验；`DRAFT_WITH_GAPS` 给可读短论文和缺口清单，不能叫最终投稿版；`NOT_READY` 只给故事候选、材料清单和最小验证计划，不能编造结果。无材料时写“还不能成为论文”，不是写一篇空壳。
 
 ## 最小输入与处理缺口
 
@@ -49,7 +70,7 @@ metadata:
 
 如果用户只要润色，保留其主张和事实，不新增实验或文献。若用户要求新写完整论文但只有题目，先给可用的结构骨架和缺口清单，不能凭空补方法和结果。只有方法描述而没有结果数据时，可以写方法、设计架构图，但不能编造结果图。
 
-## 工作流
+## 单节与改稿工作流：证据、语言、图表、检查
 
 ### 1. 立证据账本
 
@@ -96,7 +117,7 @@ sciforge fig plot --spec figures/fig2_curve.yaml -o figures/fig2_curve.pdf
 
 初稿后不要直接从第一个词改到最后一个词。按 `references/quality-gate.md` 的顺序过：先核事实和数字，再看贡献与段落推进，再改句法和语气，再核双语和缩写，最后看图、图注、正文引用是否互相对上。先保护成立的句子，不要为了“多样性”改坏术语和学术衔接。
 
-可以用三个脚本做首轮排查；它们只提示值得回看的行，不替作者判断。下面的脚本路径相对**本 skill 根目录**（加载时给出的 base directory），稿件路径仍指向你的论文工程；不要在稿件项目中假定存在这些脚本。
+可以用四个脚本做首轮排查；它们只提示值得回看的行，不替作者判断。下面的脚本路径相对**本 skill 根目录**（加载时给出的 base directory），稿件路径仍指向你的论文工程；不要在稿件项目中假定存在这些脚本。全篇模式的蓝图检查命令见上一节。
 
 ```bash
 python3 scripts/check_style.py draft.tex
@@ -127,7 +148,7 @@ python3 scripts/check_figure_manifest.py figures/manifest.json --ledger assets/t
 
 ## 分节速查
 
-详细动作、边界和示例见 `references/evidence-and-structure.md`。
+详细动作、边界和示例见 `references/evidence-and-structure.md`；全篇主线、贡献排序和章节交接见 `references/paper-story.md`。
 
 | 部分 | 这一段要完成的事 | 优先检查 |
 |---|---|---|
@@ -150,6 +171,7 @@ python3 scripts/check_figure_manifest.py figures/manifest.json --ledger assets/t
 ## 交付
 
 - 用户要成稿时，给可直接粘贴的成稿；除非用户要求，不展示内部提纲、检索过程和检查日志。
+- 全篇模式交付完整稿（Markdown 或目标模板）和简短缺口声明；用户要求可复查时，再给 story-spine、blueprint、证据账本和检查报告。不要只交提纲或一句“已完成”。
 - 成稿有缺证处时，把缺口集中列在文末并保留明确标记，例如 `[RESULT NEEDED: dataset, metric, baseline, protocol]`、`[CITATION NEEDED: closest paper]`。不能悄悄用占位数字补齐。
 - 双语交付时，给两版及必要的术语决定；不要在两版中一边弱化、一边加强结论。
 - 图表交付至少给：图旨、spec/源数据路径、输出文件（或渲染说明）、可直接用的中英文图注；如果没有实际渲染成功，要说明缺的是什么依赖或数据。
@@ -158,6 +180,8 @@ python3 scripts/check_figure_manifest.py figures/manifest.json --ledger assets/t
 ## 目录
 
 - `references/evidence-and-structure.md`：主张—证据链、分节写法、段落推进。
+- `references/paper-story.md`：全篇叙事设计：故事脊柱、候选故事、常见论文类型、章节交接与自检。
+- `references/paper-assembly.md`：从课题、数据集、代码和结果装配完整短论文的七步流程、默认规格与缺口处理。
 - `references/style-en.md`：英文 CV 论文语域、时态、限定语、模板腔与改写例。
 - `references/style-zh.md`：中文期刊语域、《中国图象图形学报》要求、翻译腔与改写例。
 - `references/bilingual-terminology.md`：术语冻结、缩写、符号、数字和中英文对应规则。
@@ -165,6 +189,6 @@ python3 scripts/check_figure_manifest.py figures/manifest.json --ledger assets/t
 - `references/venues-and-sources.md`：三层会议/期刊、适合的贡献类型、检索平台与核验顺序。
 - `references/quality-gate.md`：投稿前检查、评分与独立测试方法。
 - `references/sources.md`：上游取舍、官方指南与样例论文的蒸馏依据和边界。
-- `assets/`：术语账本、主张—证据表、图表清单和 SciForge spec 示例。
-- `scripts/`：文风/过度承诺、术语/数字、图表清单的轻量检查器。
+- `assets/`：术语账本、故事脊柱、全篇蓝图、主张—证据表、图表清单和 SciForge spec 示例。
+- `scripts/`：文风/过度承诺、术语/数字、图表清单、全篇蓝图的轻量检查器。
 - `NOTICE.md`：来源、授权与取舍。

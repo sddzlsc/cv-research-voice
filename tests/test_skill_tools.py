@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts import check_figure_manifest, check_style, check_terms
+from scripts import check_figure_manifest, check_paper_blueprint, check_style, check_terms
 from scripts._textutil import extract_result_numbers, mask_for_scan
 
 
@@ -343,11 +343,11 @@ class SkillDocumentTests(unittest.TestCase):
         self.assertIsNotNone(match)
         frontmatter = match.group(1)
         self.assertRegex(frontmatter, r"(?m)^name: cv-research-voice$")
-        self.assertRegex(frontmatter, r"(?m)^version: 1\.0\.0$")
+        version = re.search(r"(?m)^version: (.+)$", frontmatter).group(1).strip()
+        self.assertEqual(version, (ROOT / "VERSION").read_text(encoding="utf-8").strip())
         description = re.search(r"(?m)^description: (.+)$", frontmatter).group(1)
         self.assertLessEqual(len(description), 1024)
         self.assertIn("不用于", description)
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.0.0")
 
         referenced = set(re.findall(r"`((?:references|assets|scripts)/[A-Za-z0-9._/-]+)`", text))
         for value in referenced:
@@ -378,6 +378,145 @@ class SkillDocumentTests(unittest.TestCase):
         abstract_section = text.split("## 3. 结构化摘要怎样写", 1)[1].split("## 4.", 1)[0]
         self.assertNotIn("表 [n]", abstract_section)
         self.assertNotIn("图 [n]", abstract_section)
+
+
+class PaperBlueprintTests(TempDirCase):
+    def make_payload(self):
+        def section(id_, title, budget):
+            return {
+                "id": id_,
+                "title": title,
+                "job": f"Complete the {id_} work.",
+                "word_budget": budget,
+                "paragraph_jobs": ["one job", "another job"],
+                "entry_question": f"What does the reader ask before {id_}?",
+                "exit_answer": f"What does {id_} answer?",
+                "handoff_to_next": f"What does {id_} hand to the next section?",
+                "evidence": ["Table 1"],
+            }
+
+        return {
+            "version": 1,
+            "working_title": "GateNet: a gate for small cells",
+            "language": "en",
+            "target": "generic CV short paper",
+            "material_status": "READY_FOR_DRAFT",
+            "story": {
+                "reader_problem": "Cell detection fails on small cells.",
+                "gap": "A fixed grid mixes boundary cues under one measured condition.",
+                "insight": "Gate the tokens by predicted boundaries.",
+                "intervention": "We introduce a cell-guided gate.",
+                "main_claim": "Under the shared protocol, the gate improves cell F1.",
+                "evidence": ["Table 1"],
+                "scope": "One dataset and one protocol.",
+                "non_claims": ["No claim about other datasets."],
+            },
+            "contributions": [
+                {
+                    "id": "C1",
+                    "claim": "A cell-guided gate improves cell F1 under the shared protocol.",
+                    "evidence": ["Table 1"],
+                    "section": "method",
+                    "status": "supported",
+                }
+            ],
+            "sections": [
+                section("abstract", "Abstract", 200),
+                section("introduction", "1 Introduction", 700),
+                section("related_work", "2 Related Work", 400),
+                section("method", "3 Method", 900),
+                section("experiments", "4 Experiments", 900),
+                section("discussion_limitations", "5 Discussion and Limitations", 200),
+                section("conclusion", "6 Conclusion", 150),
+            ],
+            "gaps": [],
+        }
+
+    def test_complete_blueprint_passes(self):
+        errors, warnings, info = check_paper_blueprint.validate(self.make_payload())
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        self.assertEqual(info["total_word_budget"], 3450)
+
+    def test_missing_story_field_and_evidence(self):
+        payload = self.make_payload()
+        payload["story"].pop("gap")
+        payload["contributions"][0]["evidence"] = []
+        errors, _ , _ = check_paper_blueprint.validate(payload)
+        self.assertTrue(any("story.gap" in error for error in errors))
+        self.assertTrue(any("listed contribution needs at least one evidence anchor" in error for error in errors))
+
+    def test_missing_required_and_recommended_sections(self):
+        payload = self.make_payload()
+        payload["sections"] = [s for s in payload["sections"] if s["id"] not in {"experiments", "related_work"}]
+        errors, warnings, _ = check_paper_blueprint.validate(payload)
+        self.assertTrue(any("missing required section id 'experiments'" in error for error in errors))
+        self.assertTrue(any("recommended section id 'related_work'" in warning for warning in warnings))
+
+    def test_unknown_section_and_duplicate_ids(self):
+        payload = self.make_payload()
+        payload["contributions"].append(dict(payload["contributions"][0]))
+        payload["contributions"][0]["section"] = "not_a_section"
+        payload["sections"].append(dict(payload["sections"][0]))
+        errors, _, _ = check_paper_blueprint.validate(payload)
+        self.assertTrue(any("duplicate contribution id" in error for error in errors))
+        self.assertTrue(any("not a declared section id" in error for error in errors))
+        self.assertTrue(any("duplicate section id" in error for error in errors))
+
+    def test_ready_state_warns_about_conditional_contribution(self):
+        payload = self.make_payload()
+        payload["contributions"][0]["status"] = "conditional"
+        errors, warnings, _ = check_paper_blueprint.validate(payload)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("status is 'conditional'" in warning for warning in warnings))
+        payload["contributions"][0]["status"] = "planned"
+        errors, _, _ = check_paper_blueprint.validate(payload)
+        self.assertTrue(any("status must be one of" in error for error in errors))
+
+    def test_section_order_and_evidence_are_required(self):
+        payload = self.make_payload()
+        payload["sections"][3]["evidence"] = []
+        payload["sections"][3], payload["sections"][4] = payload["sections"][4], payload["sections"][3]
+        payload["sections"][5], payload["sections"][6] = payload["sections"][6], payload["sections"][5]
+        errors, warnings, _ = check_paper_blueprint.validate(payload)
+        self.assertTrue(any("section 'method': evidence must be a non-empty list" in error for error in errors))
+        self.assertTrue(any("core section order must be" in error for error in errors))
+        self.assertTrue(any("the last declared section must be 'conclusion'" in error for error in errors))
+
+    def test_empty_or_null_sections_do_not_crash(self):
+        for bad_sections in ([], None):
+            payload = self.make_payload()
+            payload["sections"] = bad_sections
+            errors, _, _ = check_paper_blueprint.validate(payload)
+            self.assertTrue(any("sections must be a non-empty list" in error for error in errors))
+
+    def test_placeholder_detection_ignores_special_tokens_and_ranges(self):
+        for clean in ("[CLS]", "[1]", "[0,1]", "cites [1] on range [0,1]"):
+            self.assertFalse(check_paper_blueprint._looks_like_placeholder(clean), clean)
+        self.assertTrue(check_paper_blueprint._looks_like_placeholder("[TODO: add citation]"))
+        self.assertTrue(check_paper_blueprint._looks_like_placeholder("[待核]"))
+
+    def test_template_has_no_structural_errors(self):
+        payload = json.loads((ROOT / "assets" / "paper-blueprint.example.json").read_text(encoding="utf-8"))
+        errors, warnings, info = check_paper_blueprint.validate(payload)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("placeholder-like" in warning for warning in warnings))
+        self.assertGreater(info["total_word_budget"], 0)
+
+    def test_cli_exit_codes(self):
+        path = self.write("blueprint.json", json.dumps(self.make_payload()))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(check_paper_blueprint.main([str(path)]), 0)
+            payload = self.make_payload()
+            payload["story"].pop("insight")
+            bad = self.write("bad-blueprint.json", json.dumps(payload))
+            self.assertEqual(check_paper_blueprint.main([str(bad)]), 1)
+            path2 = self.write("warn-blueprint.json", json.dumps(self.make_payload()))
+            payload = self.make_payload()
+            payload["sections"] = [s for s in payload["sections"] if s["id"] != "related_work"]
+            warn = self.write("warn.json", json.dumps(payload))
+            self.assertEqual(check_paper_blueprint.main([str(warn)]), 0)
+            self.assertEqual(check_paper_blueprint.main([str(warn), "--strict"]), 1)
 
 
 if __name__ == "__main__":

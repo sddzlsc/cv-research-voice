@@ -22,4 +22,4 @@
 
 ## 外部事实来源
 
-会议期刊名称与定位参考官方 CFP、出版社页面和论文原文；中文期刊要求参考《中国图象图形学报》官网的[撰稿要求](http://www.cjig.cn/zh/info/13448/)与[期刊介绍](http://www.cjig.cn/en/info/14261/)（访问于 2026-12-19）。CVPR 等会议规则、CCF 目录和期刊的投稿规范会更新，因此 skill 只固化写作方法，明确要求投稿前查最新官方指南。更多来源与验证方式见 `references/venues-and-sources.md`、`references/quality-gate.md`。
+会议期刊名称与定位参考官方 CFP、出版社页面和论文原文；中文期刊要求参考《中国图象图形学报》官网的[撰稿要求](http://www.cjig.cn/zh/info/13448/)与[期刊介绍](http://www.cjig.cn/en/info/14261/)（访问于 2026-12-19）。全篇叙事层另参考 Swales 的 CARS 体裁分析、*Nature Methods* 关于科学叙事的评论，以及 Segment Anything、Generative Image Dynamics、UniAD、Rich Human Feedback、VISPROG、Minimalist Vision 等公开论文的摘要论证结构（Segment Anything 另读公开引言；具体链接与边界见 `references/sources.md`；只借结构，不抄句子）。CVPR 等会议规则、CCF 目录和期刊的投稿规范会更新，因此 skill 只固化写作方法，明确要求投稿前查最新官方指南。更多来源与验证方式见 `references/venues-and-sources.md`、`references/quality-gate.md`。
