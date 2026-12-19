@@ -1,0 +1,20 @@
+# Template only. Replace bracketed labels with names that match the Method section.
+# Rendered examples are not research results; this file contains no experimental data.
+title: "Structure-aware prediction (template)"
+direction: vertical
+width: 360
+nodes:
+  - {id: image, label: "Input image", kind: data, row: 0, col: 0}
+  - {id: backbone, label: "Backbone", sub: "replace with your setting", kind: module, row: 1, col: 0}
+  - {id: pyramid, label: "Feature pyramid", kind: module, row: 2, col: 0}
+  - {id: core, label: "[Core module]", sub: "mechanism-specific name", kind: module, row: 3, col: 0, accent: true}
+  - {id: prediction, label: "Predictions", kind: data, row: 4, col: 0}
+  - {id: loss, label: "Task loss", kind: loss, row: 5, col: 0}
+  - {id: note, label: "Keep every label identical to Sec. 3; delete this note.", kind: note, row: 6, col: 0}
+edges:
+  - {from: image, to: backbone}
+  - {from: backbone, to: pyramid}
+  - {from: pyramid, to: core}
+  - {from: core, to: prediction}
+  - {from: prediction, to: loss}
+legend: false

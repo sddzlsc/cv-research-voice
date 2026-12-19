@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "target": "[venue/journal and year]",
+  "source_of_truth": "[results table or experiment directory]",
+  "terminology_ledger": "terminology-ledger.csv",
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "architecture",
+      "claim": "[One evidence-bound sentence: what the architecture lets the reader understand.]",
+      "source": "figures/fig1_arch.yaml",
+      "outputs": ["figures/fig1_arch.svg"],
+      "caption": {
+        "en": "Figure 1. Overview of [method] (template; replace bracketed text). Solid arrows show data flow and dashed arrows denote [meaning]. [Module] is highlighted because it implements [mechanism] in the Method section.",
+        "zh": "图 1 [方法] 总体框架（模板；请替换方括号内容）。实线箭头表示数据流，虚线箭头表示 [含义]。[模块] 被突出显示，因为它在方法部分实现 [机制]。"
+      },
+      "terms": ["backbone", "feature_pyramid_network"]
+    },
+    {
+      "id": "fig2",
+      "kind": "results",
+      "claim": "[Replace with one comparison supported by the plotted data, including the setting.]",
+      "source": "figures/fig2_curve.yaml",
+      "data": "results/example_metrics.csv",
+      "outputs": ["figures/fig2_curve.pdf"],
+      "caption": {
+        "en": "Figure 2. [Metric] on [dataset] under [protocol]. Curves show mean values; shaded bands show [std or CI] over [N] seeds. All runs use [shared budget].",
+        "zh": "图 2 在 [数据集] 和 [协议] 下的 [指标]。曲线为均值，阴影带为 [N] 次运行的 [标准差或置信区间]。所有运行采用 [相同预算]。"
+      },
+      "statistics": {
+        "center": "mean",
+        "spread": "std",
+        "n_seeds": 3,
+        "test": null
+      },
+      "terms": ["feature_pyramid_network"]
+    }
+  ]
+}

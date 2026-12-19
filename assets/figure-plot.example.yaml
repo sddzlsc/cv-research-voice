@@ -1,0 +1,16 @@
+# SYNTHETIC TEMPLATE ONLY: the numbers below are made-up layout examples.
+# Replace all values with measured results, keep the source data and seed protocol.
+kind: line
+title: "Template only: replace with measured values"
+xlabel: "Training budget (template units)"
+ylabel: "Validation accuracy (%)"
+style: cvpr
+series:
+  - label: "Baseline (example)"
+    x: [0, 20, 40, 60]
+    y: [50.0, 59.0, 63.0, 65.0]
+    std: [0.0, 1.2, 0.9, 0.8]
+  - label: "[Ours] (example)"
+    x: [0, 20, 40, 60]
+    y: [50.0, 63.0, 68.0, 71.0]
+    std: [0.0, 1.0, 0.8, 0.7]

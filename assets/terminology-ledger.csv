@@ -1,0 +1,68 @@
+concept_id,en_term,zh_term,abbr,avoid_en,avoid_zh,scope
+backbone,backbone,主干网络,,backbone network,骨干网络|骨干网,用于特征提取的主干；不含 neck 或预测 head。
+feature_pyramid_network,feature pyramid network,特征金字塔网络,FPN,,金字塔特征网络,首次出现给全称；后文只用 FPN。
+attention_mechanism,attention mechanism,注意力机制,,,注意机制,后文可简称注意力，但不能与注意力图混为同一概念。
+self_attention,self-attention,自注意力,,self attention,自注意机制,
+cross_attention,cross-attention,交叉注意力,,cross attention,跨注意力,
+transformer,Transformer,Transformer,,,变换器|转换器,架构族名；中文正文保留 Transformer，不音译。
+token,token,词元,,,视觉标记|视觉令牌,视觉语境常保留 token；若保留英文，就把 zh_term 改为 token 并全稿统一。
+bounding_box,bounding box,边界框,bbox,bounding-box,包围框,目标检测、文本检测中的定位框。
+ground_truth,ground truth,真值,GT,ground-truth,真实标签|标准答案,评价或监督所用的参考值/参考标注。
+annotation,annotation,标注,,,注释,人工或自动给出的监督信息；不要与预测/标签混称。
+label,label,标签,,,类标,类别或目标值；不要用它替代所有 annotation。
+mask,mask,掩膜,,,蒙版|掩模,分割或二值掩膜。masked modeling 的“掩码”另作固定术语，见下一行。
+masked_autoencoder,masked autoencoder,掩码自编码器,MAE,masked auto-encoder,掩膜自编码器,固定术语，沿用领域常用“掩码”；不要与分割掩膜条目混用。
+ablation_study,ablation study,消融实验,,ablation study analysis,消融研究|剥离实验,报告移除或替换组件后的对照。
+baseline,baseline,基线,,,基准线,比较方法；同预算/同协议的说明放正文。
+intersection_over_union,intersection over union,交并比,IoU,,IOU|交并比率,集合/掩膜重叠度指标；注意 IoU 的大小写。
+mean_iou,mean intersection over union,平均交并比,mIoU,,MIoU|MIOU|平均IOU,语义分割常用；大小写以 mIoU 为准。
+average_precision,average precision,平均精度,AP,,平均精准率,检测中的 AP；不要与 accuracy 混译。
+mean_average_precision,mean average precision,平均精度均值,mAP,,平均AP|mAP值,明确是类别或 IoU 阈值上的平均；大小写为 mAP。
+peak_signal_noise_ratio,peak signal-to-noise ratio,峰值信噪比,PSNR,peak signal to noise ratio,峰值信躁比,单位与数值方向按协议说明。
+structural_similarity,structural similarity index measure,结构相似性,SSIM,,结构相似度,选一个中文主词；不要与 PSNR 的发文口径混写。
+optical_character_recognition,optical character recognition,光学字符识别,OCR,,光学字元识别|光学文字识别,OCR 首次出现给全称。
+handwriting_recognition,handwriting recognition,手写识别,,hand-written recognition,手写字识别,上位概念，含手写文本/字符等。
+handwritten_text_recognition,handwritten text recognition,手写文本识别,HTR,handwriting text recognition,手写文字识别|手写字识别,特指文本行/词序列识别；不要与上位词轮换。
+document_layout_analysis,document layout analysis,文档版面分析,,document layout recognition,文档布局分析|版面识别,分析版面结构；与表格结构识别区分。
+table_structure_recognition,table structure recognition,表格结构识别,,table recognition,表格结构识别任务|表格结构抽取,恢复表格的行列和单元格关系，不混称整个表格理解。
+scene_text_detection,scene text detection,场景文本检测,,text detection in scene,自然场景文本检测|自然场景文字检测,限定是场景文本；通用文本检测可按 scope 另设条目。
+scene_text_recognition,scene text recognition,场景文本识别,,text recognition in scene,自然场景文本识别|自然场景文字识别,与检测区分；不要简称为 OCR 又指同一任务。
+knowledge_distillation,knowledge distillation,知识蒸馏,KD,,知识提炼,不要与自蒸馏混用。
+self_supervised_learning,self-supervised learning,自监督学习,,,自监督式学习,不要与无监督学习无条件互译。
+zero_shot_learning,zero-shot learning,零样本学习,,zero shot learning,零射击学习,注意连字符。
+few_shot_learning,few-shot learning,少样本学习,,few shot learning,小样本学习,few-shot 协议；small-sample 统计问题另译。
+open_vocabulary,open-vocabulary,开放词汇,,open vocabulary,开放词表,修饰任务时保留连字符；与 open-set 区分。
+out_of_distribution,out-of-distribution,分布外,OOD,out of distribution,域外分布,首次给全称 out-of-distribution (OOD)。
+domain_generalization,domain generalization,域泛化,DG,,领域泛化|领域泛化学习,训练与目标域在分布上不同、目标域不可见时的泛化。
+domain_adaptation,domain adaptation,域自适应,DA,,领域适应|领域自适应,目标域数据参与适应；不要与域泛化混称。
+test_time_adaptation,test-time adaptation,测试时自适应,TTA,test time adaptation,测试时适应|测试阶段自适应,在测试阶段根据输入调整；保留 TTA。
+multimodal,multimodal,多模态,,multi-modal,多模式,英文不写 multi-modal；中文全稿用“多模态”。
+cross_modal,cross-modal,跨模态,,cross modal,交叉模态,英文保留连字符。
+image_restoration,image restoration,图像复原,,,图像恢复,包括去噪、去模糊等；与图像编辑、补全区分。
+image_super_resolution,image super-resolution,图像超分辨率,,image super resolution,超分辨率重建,不要省略“图像”后造成任务范围漂移。
+denoising,denoising,去噪,,,降噪,图像处理常用去噪；音频降噪等不同领域按项目另定。
+diffusion_model,diffusion model,扩散模型,,,弥散模型,不要与扩散过程数学概念混为同一术语。
+generative_adversarial_network,generative adversarial network,生成对抗网络,GAN,generative adversarial nets,生成式对抗网络,首次出现给全称和 GAN。
+contrastive_learning,contrastive learning,对比学习,,,对照学习,不要与比较学习/监督对比混称。
+robustness,robustness,鲁棒性,,,健壮性|稳健性,后面写清对哪种扰动、域偏移或噪声；不要只留评价词。
+generalization,generalization,泛化,,generalisation,推广能力|泛化性,英文可依目标期刊统一英式/美式拼写；不要在两版间混拼。
+feature_map,feature map,特征图,,featuremaps,特征映射图,网络中间张量；与 attention map 区分。
+embedding,embedding,嵌入,,,嵌入表示|嵌入向量,表示学习中的嵌入；不要把 embedding 一律翻译成“嵌入向量”。
+foundation_model,foundation model,基础模型,,,基座模型|基石模型,大模型语境中的 foundation model；不要与 base model 无条件混用。
+vision_language_model,vision-language model,视觉语言模型,VLM,vision language model,视觉-语言模型,英文用连字符，中文不加连字符；首次给全称和 VLM。
+large_language_model,large language model,大语言模型,LLM,,大型语言模型|大模型,首次给全称和 LLM；后文不要随意换简称。
+three_d_gaussian_splatting,3D Gaussian splatting,3D 高斯泼溅,3DGS,,3D高斯溅射|三维高斯泼溅,当前《中国图象图形学报》文献常用“3D 高斯泼溅”；大小写按正式名称。
+neural_radiance_field,neural radiance field,神经辐射场,NeRF,,神经辐射场网络,首次给全称和 NeRF，保持正式大小写。
+optical_flow,optical flow,光流,,,光流场,若特指 optical flow field，再写“光流场”。
+point_cloud,point cloud,点云,,,点云数据,一般不需要“数据”二字。
+novel_view_synthesis,novel view synthesis,新视角合成,NVS,novel-view synthesis|new view synthesis,新视点合成,英文写法选定后全稿一致。
+receptive_field,receptive field,感受野,,,接受野,
+structure_aware,structure-aware,结构感知,,structure aware,结构意识,修饰方法/表示；不要与“结构化”混用。
+spatial_relationship,spatial relationship,空间关系,,,空间关联|空间联系,指几何/语义关系；空间关联可能指相关性，按概念另设条目。
+confidence_interval,confidence interval,置信区间,CI,,置信范围,首次给全称；写清置信水平和样本量。
+standard_deviation,standard deviation,标准差,,,标准偏差|均方差,不要与标准误（standard error）混译。
+random_seed,random seed,随机种子,,,随机数种子,报告 seeds 数量与聚合方式。
+inference_latency,inference latency,推理延迟,,,时延|推理时延,写设备、batch、精度与测量方式。
+throughput,throughput,吞吐量,,,吞吐率,写单位、batch 和测量设备。
+parameter_count,parameter count,参数量,,,参数数目|参数个数,报告单位 M/B；与 FLOPs 分开。
+floating_point_operations,floating-point operations,浮点运算次数,FLOPs,FLOP,浮点运算量|浮点数运算,单位大小写：FLOPs（复数）。
